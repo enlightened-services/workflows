@@ -9,6 +9,10 @@ Centrale herbruikbare GitHub Actions workflows voor de **Enlightened Services** 
 ### 1. `reusable-docker-build.yml`
 Bouwt multi-arch (`linux/amd64`, `linux/arm64`) Docker images met Docker Buildx & QEMU, en pusht deze naar **GitHub Container Registry (GHCR)**.
 
+**Start alleen handmatig** (`workflow_dispatch`). Een push naar `main` of `dev`
+bouwt en pusht niets; deploys gebeuren uitsluitend handmatig naar de webserver
+(zie `DEPLOY.md`).
+
 #### Inputs
 | Input | Type | Default | Beschrijving |
 | :--- | :--- | :--- | :--- |
@@ -30,13 +34,6 @@ Bouwt multi-arch (`linux/amd64`, `linux/arm64`) Docker images met Docker Buildx 
 name: App — sib-studio
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'sib-studio/**'
-      - 'shared/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
   workflow_dispatch:
 
 jobs:
@@ -56,8 +53,6 @@ jobs:
 name: Build & Push
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
