@@ -1,33 +1,33 @@
 # Enlightened Services — Workflows
 
-Centrale herbruikbare GitHub Actions workflows voor de **Enlightened Services** (`enlightenedservices`) GitHub Organisatie.
+Central reusable GitHub Actions workflows for the **Enlightened Services** (`enlightenedservices`) GitHub Organization.
 
 ---
 
-## Beschikbare Workflows
+## Available Workflows
 
 ### 1. `reusable-docker-build.yml`
-Bouwt multi-arch (`linux/amd64`, `linux/arm64`) Docker images met Docker Buildx & QEMU, en pusht deze naar **GitHub Container Registry (GHCR)**.
+Builds multi-arch (`linux/amd64`, `linux/arm64`) Docker images using Docker Buildx & QEMU, and pushes them to **GitHub Container Registry (GHCR)**.
 
-**Start alleen handmatig** (`workflow_dispatch`). Een push naar `main` of `dev`
-bouwt en pusht niets; deploys gebeuren uitsluitend handmatig naar de webserver
-(zie `DEPLOY.md`).
+**Runs manually only** (`workflow_dispatch`). A push to `main` or `dev` builds
+and pushes nothing; deployments go manually to the web server only (see
+`DEPLOY.md`).
 
 #### Inputs
-| Input | Type | Default | Beschrijving |
+| Input | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `dockerfile` | `string` | *(verplicht)* | Pad naar de `Dockerfile` (bv. `./Dockerfile` of `./sib-studio/Dockerfile`) |
-| `image_name` | `string` | *(verplicht)* | Naam van de image in GHCR (bv. `es-sib-studio`) |
+| `dockerfile` | `string` | *(required)* | Path to the `Dockerfile` (e.g. `./Dockerfile` or `./sib-studio/Dockerfile`) |
+| `image_name` | `string` | *(required)* | Name of the image in GHCR (e.g. `es-sib-studio`) |
 | `context` | `string` | `.` | Docker build context directory |
-| `platforms` | `string` | `linux/amd64,linux/arm64` | Doelplatformen |
-| `cache_scope` | `string` | `default` | Unieke cache key scope |
-| `push` | `boolean` | `true` | Of de image gepusht moet worden naar GHCR |
+| `platforms` | `string` | `linux/amd64,linux/arm64` | Target platforms |
+| `cache_scope` | `string` | `default` | Unique cache key scope |
+| `push` | `boolean` | `true` | Whether to push the image to GHCR |
 
 ---
 
-## Gebruiksvoorbeelden
+## Usage Examples
 
-### A. Vanuit een Monorepo (zoals `enlightened-services-apps`)
+### A. From a Monorepo (such as `enlightened-services-apps`)
 
 ```yaml
 # .github/workflows/app-sib-studio.yml
@@ -46,7 +46,7 @@ jobs:
       cache_scope: sib-studio
 ```
 
-### B. Vanuit een Standalone App Repository (bv. `enlightenedservices/sib-studio`)
+### B. From a Standalone App Repository (e.g. `enlightenedservices/sib-studio`)
 
 ```yaml
 # .github/workflows/build.yml
@@ -65,15 +65,15 @@ jobs:
 
 ---
 
-## Organisatie Toegang Instellen
+## Configuring Organization Access
 
-Om deze workflow te kunnen aanroepen vanuit andere repositories binnen de organisatie:
-1. Ga naar **Settings** $\rightarrow$ **Actions** $\rightarrow$ **General**.
-2. Onder **Access**: vink **"Accessible from repositories in the 'enlightenedservices' organization"** aan.
+To be able to call this workflow from other repositories within the organization:
+1. Go to **Settings** $\rightarrow$ **Actions** $\rightarrow$ **General**.
+2. Under **Access**: check **"Accessible from repositories in the 'enlightenedservices' organization"**.
 
 ---
 
 ## Self-Hosted Runner (Debian 13)
 
-Zie [docs/runner-setup-debian-13.md](docs/runner-setup-debian-13.md) voor de inrichting van de barebones
-Debian 13 (amd64) host met de org-level runner (Git, Docker+Buildx+QEMU, `$HOME`-fix en vereiste org-secrets).
+See [docs/runner-setup-debian-13.md](docs/runner-setup-debian-13.md) for setting up the barebones
+Debian 13 (amd64) host with the org-level runner (Git, Docker+Buildx+QEMU, `$HOME` fix, and required org secrets).
